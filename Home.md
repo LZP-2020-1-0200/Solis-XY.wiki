@@ -18,7 +18,7 @@ Welcome to the Solis-XY wiki!
         PREC.MAIN[pointRecord.py]
         PREC.DISPLAY[pointDisplay.py]
         PREC.SLOC[setLoc.py]
-        PREC.SWITCH{Recording method\nswitcher}
+        PREC.SWITCH{Recording method switcher}
         PREC.LINE[lineRecord.py]
         PREC.MANUAL[manualRecord.py]
         PREC.RECT[rectangleRecord.py]
@@ -28,12 +28,11 @@ Welcome to the Solis-XY wiki!
     subgraph ANCHORS[Anchor setting]
         ANCHORS.AN[anchors.py]
     end
-    subgraph MAINSWITCH[Scene switch]
-        LCS-.->M
-        M.SS<-.->PREC & ANCHORS
-    end
+
     GUI[GUI]
     CONN[connection.py]
-    GUI-->MAINSWITCH & CONN
-```
+    GUI-->MAINSWITCH{Main scene switcher} & CONN
+    MAINSWITCH-->LCS.SL & PREC.MAIN & M.MAIN & ANCHORS.AN
+    LCS.SL-.->M.MAIN
+    M.SS<-.->ANCHORS.AN & PREC.MAIN
 ```
