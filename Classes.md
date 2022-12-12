@@ -43,18 +43,7 @@ classDiagram
         +CustomEvent() None
     }
 
-    class Coordinate{
-        +float|int x
-        +float|int y
-        +mag() float
-        +mag_sq() float
-        +rounded() Coordinate
-        +dot(Coordinate other) Coordinate
-        +asComponentOf(Coordinate other) float
-        +toDict(bool rounding) dict[str,float|int]
-        +toTuple(bool rounding) tuple[float|int,float|int]
-        +fromDict(dict[str,float|int])$ Coordinate
-    }
+    
 
     class mainScene_GUI{
         -referenceManager_GUI _ref_frame
@@ -70,8 +59,25 @@ classDiagram
         -_setAnchors() None
     }
     class sessionManager_GUI{
-        
+        -_statusUpdate() None
     }
+    mainScene_GUI<..referenceManager_GUI : Used by
+    mainScene_GUI<..setSwitcher_GUI : Used by
+    mainScene_GUI<..sessionManager_GUI : Used by
+
+    class Coordinate{
+        +float|int x
+        +float|int y
+        +mag() float
+        +mag_sq() float
+        +rounded() Coordinate
+        +dot(Coordinate other) Coordinate
+        +asComponentOf(Coordinate other) float
+        +toDict(bool rounding) dict[str,float|int]
+        +toTuple(bool rounding) tuple[float|int,float|int]
+        +fromDict(dict[str,float|int])$ Coordinate
+    }
+
 
 
 ```
