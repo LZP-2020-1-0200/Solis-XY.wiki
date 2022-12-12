@@ -1,5 +1,9 @@
 # GUI flowchart
 
+This is the flowchart of how the user navigates the GUI and how it is structured.
+
+- Dashed lines indicate that the user can transition from one scene to another
+- Solid lines indicate hierarchical relationships
 
 ```mermaid
     graph TD
@@ -31,6 +35,6 @@
     CONN[connection.py]
     GUI-->MAINSWITCH{Main scene switcher} & CONN
     MAINSWITCH-->LCS.SL & PREC.MAIN & M.MAIN & ANCHORS.AN
-    LCS.SL-.->M.MAIN
     M.SS<-.->ANCHORS.AN & PREC.MAIN
+    LCS.SL-.->M.MAIN
 ```
