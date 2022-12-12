@@ -1,5 +1,3 @@
-Welcome to the Solis-XY wiki!
-
 # GUI flowchart
 
 
